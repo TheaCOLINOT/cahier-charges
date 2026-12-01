@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suivi des commandes</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Boutique en ligne</p>
+        <h1>Suivi des commandes</h1>
+        <p>Créez une commande et suivez son évolution en direct.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="create-title">
+        <h2 id="create-title">Nouvelle commande</h2>
+        <form id="order-form">
+          <label>
+            Client
+            <select id="user" name="userId" required></select>
+          </label>
+          <label>
+            Produit
+            <select id="product" name="productId" required></select>
+          </label>
+          <label>
+            Quantité
+            <input id="quantity" name="quantity" type="number" min="1" value="1" required>
+          </label>
+          <button type="submit">Commander</button>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="products-title">
+        <h2 id="products-title">Stock disponible</h2>
+        <ul id="products" class="products"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="orders-title">
+        <div class="section-heading">
+          <h2 id="orders-title">Commandes</h2>
+          <span id="connection" class="connection">Connexion…</span>
+        </div>
+        <div id="orders" class="orders"></div>
+      </section>
+    </main>
+  </body>
+</html>
